@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SunnyCoast Private Tours | Sunshine Coast, QLD</title>
+  <meta name="description" content="Bespoke, private Sunshine Coast tours—Noosa, Glass House Mountains, Hinterland wineries, beaches & wildlife. Hotel pickup. Flexible itineraries." />
+  <meta name="theme-color" content="#0b7d7d" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#f7fbfb;
+      --card:#ffffff;
+      --ink:#0f2b2b;
+      --muted:#4b6363;
+      --brand:#0b7d7d;
+      --brand-2:#0acece;
+      --ring:rgba(11,125,125,.35);
+      --shadow:0 8px 24px rgba(0,0,0,.08);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;line-height:1.65}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1200px;margin-inline:auto;padding:0 20px}
+    header{
+      position:sticky;top:0;z-index:50;background:rgba(247,251,251,.8);
+      backdrop-filter: blur(8px);border-bottom:1px solid #e6f1f1
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.1rem}
+    .brand .logo{
+      width:36px;height:36px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, var(--brand-2), var(--brand));
+      display:grid;place-items:center;color:white;font-weight:800
+    }
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 12px;border-radius:10px}
+    nav a[aria-current="page"], nav a:hover{background:#e9f6f6;text-decoration:none}
+    .hero{
+      position:relative;isolation:isolate;overflow:hidden
+    }
+    .hero::before{
+      content:"";position:absolute;inset:0;
+      background:
+        radial-gradient(1200px 400px at 70% 10%, rgba(10,206,206,.12), transparent 60%),
+        radial-gradient(800px 300px at 10% 20%, rgba(11,125,125,.10), transparent 60%);
+      z-index:-1
+    }
+    .hero-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:56px 0}
+    .hero h1{font-size:clamp(2rem, 3vw + 1rem, 3.2rem);line-height:1.1;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 24px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;border:1px solid #bfeaea;background:var(--card);
+      box-shadow:var(--shadow);font-weight:600
+    }
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:white;border:none}
+    .btn:focus{outline:3px solid var(--ring);outline-offset:2px}
+    .card{
+      background:var(--card);border:1px solid #e8f2f2;border-radius:var(--radius);box-shadow:var(--shadow)
+    }
+    .grid{display:grid;gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .section{padding:56px 0}
+    .section h2{font-size:1.8rem;margin:0 0 10px}
+    .section p.lead{color:var(--muted);margin:0 0 22px}
+    .tour{padding:16px}
+    .tour figure{margin:0;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#dff5f5}
+    .tour h3{margin:14px 0 6px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid #cfecec;background:#f3fbfb;font-size:.85rem}
+    .price{font-weight:800}
+    .features{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .kpi{padding:16px;text-align:center}
+    .kpi b{display:block;font-size:1.4rem}
+    .split{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+    .list{margin:0;padding-left:18px}
+    .faq details{padding:14px 16px;border-bottom:1px solid #e8f2f2}
+    .faq summary{font-weight:600;cursor:pointer}
+    form{
+      display:grid;gap:12px
+    }
+    input, select, textarea{
+      width:100%;padding:12px;border:1px solid #cfecec;border-radius:12px;background:white
+    }
+    input:focus, select:focus, textarea:focus{outline:3px solid var(--ring);border-color:var(--brand)}
+    footer{padding:36px 0;border-top:1px solid #e6f1f1;color:#335; font-size:.95rem}
+    .badges{display:flex;gap:10px;flex-wrap:wrap}
+    .badge{padding:6px 10px;border-radius:999px;background:#e9f6f6;border:1px solid #cfecec}
+    /* Responsive */
+    @media (max-width:980px){
+      .hero-wrap,.split{grid-template-columns:1fr}
+      .grid.cols-3{grid-template-columns:1fr 1fr}
+      .kpis{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      nav ul{display:none}
+      .grid.cols-3,.grid.cols-2{grid-template-columns:1fr}
+    }
+    /* Decorative hero image substitute */
+    .hero-img{
+      aspect-ratio:4/3;border-radius:20px;overflow:hidden;border:1px solid #cfecec;background:
+        linear-gradient(180deg, rgba(11,125,125,.35), rgba(10,206,206,.15)),
+        url('https://images.unsplash.com/photo-1516637090014-cb1ab0d08fc7?q=80&w=1400&auto=format&fit=crop') center/cover no-repeat;
+      box-shadow:var(--shadow)
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"TouristInformationCenter",
+    "name":"Sunshine & Adventures",
+    "image":"https://example.com/logo.png",
+    "url":"https://example.com",
+    "telephone":"+61-7-0000-0000",
+    "address":{
+      "@type":"PostalAddress",
+      "addressLocality":"Sunshine Coast",
+      "addressRegion":"QLD",
+      "postalCode":"4551",
+      "addressCountry":"AU"
+    },
+    "areaServed":"Sunshine Coast, Queensland",
+    "makesOffer":[
+      {"@type":"Offer","name":"Noosa Highlights Private Tour","priceCurrency":"AUD","price":"399"},
+      {"@type":"Offer","name":"Glass House Mountains + Zoo","priceCurrency":"AUD","price":"499"},
+      {"@type":"Offer","name":"Hinterland Wineries Escape","priceCurrency":"AUD","price":"549"}
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Skip link for accessibility -->
+  <a href="#main" class="btn" style="position:absolute;left:-9999px;top:-9999px">Skip to content</a>
+
+  <header>
+    <div class="container nav">
+      <div class="brand" aria-label="SunnyCoast Private Tours">
+        <div class="logo" aria-hidden="true">SC</div>
+        Sunshine & Adventures
+      </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#tours">Tour options</a></li>
+          <li><a href="#why-us">Why us</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact" class="btn">Contact</a></li>
+          <li><a href="#book" class="btn primary">Book now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Title -->
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div>
+          <h1>Sunshine & Adventures, tailored to you.</h1>
+          <p>From Noosa's surf to Glass House lookouts and hinterland wineries—design a day your way with door-to-door pickup, flexible timings, and a friendly local guide.</p>
+          <div class="cta">
+            <a class="btn primary" href="#book" aria-label="Book a private tour now">Build your tour</a>
+            <a class="btn" href="#tours">Explore itineraries</a>
+          </div>
+          <div class="kpis" style="margin-top:18px">
+            <div class="card kpi"><b>>4.5★</b><span>Guest-rated experiences</span></div>
+            <div class="card kpi"><b>100%</b><span>Customisable tour</span></div>
+            <div class="card kpi"><b>Free</b><span>Hotel pickup</span></div>
+            <div class="card kpi"><b>Flexible</b><span>Itineraries</span></div>
+          </div>
+        </div>
+        <div class="hero-img" role="img" aria-label="Sunshine Coast coastline with beaches and headlands"></div>
+      </div>
+    </section>
+
+    <!--Private Tours -->
+    <section id="tours" class="section container">
+      <h2>Popular Private Tours</h2>
+      <p class="lead">Pick a starting point - swap stops, extend time, or combine highlights. All tours include chilled water, snacks, and photo stops.</p>
+      <div class="grid cols-3">
+        <!-- Tour 1 -->
+        <article class="card tour">
+          <figure aria-label="Noosa National Park headland and beach"></figure>
+          <h3>Noosa Highlights</h3>
+          <div class="features">
+            <span class="pill">4-6 hrs</span>
+            <span class="pill">1-6 guests</span>
+            <span class="pill">Hotel pickup</span>
+          </div>
+          <p>Hastings St, Laguna Lookout, Noosa National Park boardwalks, and time for a swim or coffee.</p>
+          <p class="price">From $399 AUD / group</p>
+          <div class="cta"><a class="btn" href="#book" data-tour="Noosa Highlights">Book</a></div>
+        </article>
+        <!-- Tour 2 -->
+        <article class="card tour">
+          <figure aria-label="Glass House Mountains lookout"></figure>
+          <h3>Glass House Mountains + Wildlife</h3>
+          <div class="features">
+            <span class="pill">6-8 hrs</span>
+            <span class="pill">1-6 guests</span>
+            <span class="pill">Entry add-ons</span>
+          </div>
+          <p>Panoramic lookouts, rainforest walk, optional Australia Zoo visit, craft brewery or café stop.</p>
+          <p class="price">From $499 AUD / group</p>
+          <div class="cta"><a class="btn" href="#book" data-tour="Glass House Mountains + Wildlife">Book</a></div>
+        </article>
+        <!-- Tour 3 -->
+        <article class="card tour">
+          <figure aria-label="Sunshine Coast hinterland vineyards"></figure>
+          <h3>Hinterland Wineries Escape</h3>
+          <div class="features">
+            <span class="pill">7-8 hrs</span>
+            <span class="pill">1-4 guests</span>
+            <span class="pill">Tasting flights</span>
+          </div>
+          <p>Montville & Maleny villages, waterfalls, and two boutique cellar doors (tastings optional).</p>
+          <p class="price">From $549 AUD / group</p>
+          <div class="cta"><a class="btn" href="#book" data-tour="Hinterland Wineries Escape">Book</a></div>
+        </article>
+      </div>
+    </section>
+
+<!--Grouped Tours -->
+<section id="tours" class="section container">
+  <h2>Popular Grouped Tours</h2>
+  <p class="lead">Pick a starting point - swap stops, extend time, or combine highlights. All tours include chilled water, snacks, and photo stops.</p>
+  <div class="grid cols-3">
+    <!-- Tour 1 -->
+    <article class="card tour">
+      <figure aria-label="Noosa National Park headland and beach"></figure>
+      <h3>Noosa Highlights</h3>
+      <div class="features">
+        <span class="pill">4-6 hrs</span>
+        <span class="pill">10-20 guests</span>
+        <span class="pill">Hotel pickup</span>
+      </div>
+      <p>Hastings St, Laguna Lookout, Noosa National Park boardwalks, and time for a swim or coffee.</p>
+      <p class="price">From $100 AUD / group</p>
+      <div class="cta"><a class="btn" href="#book" data-tour="Noosa Highlights">Book</a></div>
+    </article>
+    <!-- Tour 2 -->
+    <article class="card tour">
+      <figure aria-label="Glass House Mountains lookout"></figure>
+      <h3>Glass House Mountains + Wildlife</h3>
+      <div class="features">
+        <span class="pill">6-8 hrs</span>
+        <span class="pill">15-25 guests</span>
+        <span class="pill">Entry add-ons</span>
+      </div>
+      <p>Panoramic lookouts, rainforest walk, optional Australia Zoo visit, craft brewery or café stop.</p>
+      <p class="price">From $200-300 AUD / group</p>
+      <div class="cta"><a class="btn" href="#book" data-tour="Glass House Mountains + Wildlife">Book</a></div>
+    </article>
+    <!-- Tour 3 -->
+    <article class="card tour">
+      <figure aria-label="Sunshine Coast hinterland vineyards"></figure>
+      <h3>Hinterland Wineries Escape</h3>
+      <div class="features">
+        <span class="pill">7-8 hrs</span>
+        <span class="pill">25-35 guests</span>
+        <span class="pill">Tasting flights</span>
+      </div>
+      <p>Montville & Maleny villages, waterfalls, and two boutique cellar doors (tastings optional).</p>
+      <p class="price">From $100 AUD / person</p>
+      <div class="cta"><a class="btn" href="#book" data-tour="Hinterland Wineries Escape">Book</a></div>
+    </article>
+  </div>
+</section>
+
+    <!-- WHY US -->
+    <section id="why-us" class="section container split">
+      <div>
+        <h2>Why choose us</h2>
+        <ul class="list">
+          <li><strong>Private tour:</strong> Every private tour is exclusive to your group - go at your pace.</li>
+          <li><strong>Grouped tour:</strong> Provide a more affordable tour, stress-free planning and social benefits.</li>
+          <li><strong>Local insight:</strong> Hidden lookouts, tide-timed beaches and best coffee stops.</li>
+          <li><strong>Comfort ride:</strong> Late-model, air-conditioned vehicle with child seats on request.</li>
+          <li><strong>Flexible pickup:</strong> From Noosa to Caloundra. Cruise ship, hotel and airport transfers by arrangement.</li>
+        </ul>
+        <div class="badges" style="margin-top:14px">
+          <span class="badge">Public liability insured</span>
+          <span class="badge">Accredited operator</span>
+          <span class="badge">Queensland based</span>
+        </div>
+      </div>
+      <div class="card" style="padding:18px">
+        <h2 style="margin-top:0">What guests say</h2>
+        <p>“Perfect day - saw koalas in Noosa National Park and finished with sunset over the Glass House Mountains. So easy, so personal.”</p>
+        <p>“Flexible itinerary meant we could linger in Montville. Highly recommend for families.”</p>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section container">
+      <h2>Simple pricing</h2>
+      <p class="lead">Flat group rates with optional add-ons. Ask about multi-day packages.</p>
+      <div class="grid cols-3">
+        <div class="card" style="padding:18px">
+          <h3>Half-Day (4-6 hrs)</h3>
+          <p><b>$399</b> per private group (1-6)</p>
+          <ul class="list">
+            <li>Hotel pickup & drop-off</li>
+            <li>Water & snacks</li>
+            <li>Flexible stops</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3>Full Day (6-8 hrs)</h3>
+          <p><b>$499</b> per private group (1-6)</p>
+          <ul class="list">
+            <li>Custom itinerary</li>
+            <li>Lookouts & walks</li>
+            <li>Lunch stop suggestions</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3>Premium (Wineries)</h3>
+          <p><b>$549</b> per private group</p>
+          <ul class="list">
+            <li>Two tasting venues (fees extra)</li>
+            <li>Village time (Maleny/Montville)</li>
+            <li>Sunset lookout option</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:10px;color:var(--muted)">Notes: Entry fees, tastings, and meals are optional extras paid directly to venues. Prices include GST.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section container">
+      <h2>FAQ</h2>
+      <div class="card faq">
+        <details open>
+          <summary>What's included?</summary>
+          <p>Private guide/driver, hotel pickup/drop-off (Sunshine Coast), itinerary planning, water and light snacks.</p>
+        </details>
+        <details>
+          <summary>Can we customise the tour?</summary>
+          <p>Absolutely-swap stops, extend time, or add venues. Tell us your interests at booking.</p>
+        </details>
+        <details>
+          <summary>Accessibility & child seats</summary>
+          <p>Child seats available on request. Light walks are optional—routes can be adjusted for mobility needs.</p>
+        </details>
+        <details>
+          <summary>Weather policy</summary>
+          <p>Tours run rain or shine with flexible indoor alternatives. Hazardous weather will be rescheduled or refunded.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- BOOKING FORM -->
+    <section id="book" class="section container split">
+      <div>
+        <h2>Book your private tour</h2>
+        <p class="lead">No payment required to request a date. We'll confirm availability within 24 hours.</p>
+        <form class="card" style="padding:18px" aria-label="Booking form" onsubmit="event.preventDefault(); submitBooking();">
+          <label>Full name
+            <input type="text" name="name" required autocomplete="name" />
+          </label>
+          <label>Email
+            <input type="email" name="email" required autocomplete="email" />
+          </label>
+          <label>Phone
+            <input type="tel" name="phone" inputmode="tel" autocomplete="tel" />
+          </label>
+          <label>Preferred date
+            <input type="date" name="date" required />
+          </label>
+          <label>Tour
+            <select name="tour">
+              <option>Noosa Highlights</option>
+              <option>Glass House Mountains + Wildlife</option>
+              <option>Hinterland Wineries Escape</option>
+              <option>Custom itinerary</option>
+            </select>
+          </label>
+          <label>Tour type
+            <select name="group">
+              <option>Private</option>
+              <option>Grouped</option>
+            </select>
+          <label>Group size
+            <select name="group">
+              <option>1-2</option>
+              <option>3-4</option>
+              <option>5-6</option>
+              <option>6-7</option>
+              <option>8-9</option>
+              <option>9-10</option>
+            </select>
+          </label>
+          <label>Interests / notes
+            <textarea name="notes" rows="4" placeholder="Beaches, wildlife, wineries, waterfalls…"></textarea>
+          </label>
+          <button class="btn primary" type="submit">Request booking</button>
+          <p id="form-status" role="status" style="margin:6px 0 0;color:var(--muted)"></p>
+        </form>
+      </div>
+    
+    <!-- CONTACT US --> 
+      <div class="card" style="padding:18px">
+        <h2 style="margin-top:0">Contact us</h2>
+        <p><b>Email:</b> sunshine.adventures@gmail.com</p>
+        <p><b>Phone:</b> +61 000 000 000</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="grid cols-2">
+        <div>
+          <div class="brand"><div class="logo" aria-hidden="true">SC</div>Sunshine & Adventures</div>
+          <p style="margin:8px 0 0">ABN 00 000 000 000 · © <span id="year"></span> Sunhine & Adventures</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Preselect tour when clicking "Book" buttons
+    document.querySelectorAll('a.btn[href="#book"][data-tour]').forEach(a=>{
+      a.addEventListener('click',()=>{
+        const tourName = a.getAttribute('data-tour');
+        const select = document.querySelector('select[name="tour"]');
+        [...select.options].forEach(o => { if(o.textContent===tourName){ select.value=tourName; }});
+      });
+    });
+
+    // Fake submit handler
+    function submitBooking(){
+      const status = document.getElementById('form-status');
+      status.textContent = "Thanks! Your request has been received. We’ll confirm availability by email.";
+    }
+  </script>
+</body>
+</html>
